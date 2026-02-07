@@ -34,6 +34,10 @@ class ProfileController extends Controller
 
         $request->user()->save();
 
+        if ($request->boolean('remove_avatar')) {
+            $request->user()->clearMediaCollection('avatar');
+        }
+
         if ($request->hasFile('avatar')) {
             $request->user()->clearMediaCollection('avatar');
             $request->user()->addMediaFromRequest('avatar')->toMediaCollection('avatar');

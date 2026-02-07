@@ -1,10 +1,8 @@
 <x-app.layout>
-    <div>
-        <h1 class="text-2xl font-semibold">Tambah Anggaran</h1>
-        <p class="text-sm text-slate-500">Buat limit belanja bulanan.</p>
-    </div>
-    <form class="mt-4 max-w-xl space-y-4 rounded-2xl bg-white p-6 shadow-sm" method="POST" action="{{ route('app.budgets.store') }}">
-        @csrf
+    <x-app.section-header title="Tambah Anggaran" subtitle="Buat limit belanja bulanan." />
+    <x-app.card class="mt-4" padding="p-6">
+        <form class="space-y-4" method="POST" action="{{ route('app.budgets.store') }}">
+            @csrf
         <div>
             <label class="text-sm">Kategori</label>
             <select name="category_id" class="mt-1 w-full rounded-xl border px-3 py-2" required>
@@ -21,6 +19,9 @@
             <label class="text-sm">Bulan</label>
             <input name="month_year" type="date" value="{{ now()->startOfMonth()->format('Y-m-d') }}" class="mt-1 w-full rounded-xl border px-3 py-2" required>
         </div>
-        <button class="rounded-xl bg-slate-900 px-4 py-2 text-white">Simpan</button>
-    </form>
+        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <x-app.button class="w-full sm:w-auto">Simpan</x-app.button>
+        </div>
+        </form>
+    </x-app.card>
 </x-app.layout>

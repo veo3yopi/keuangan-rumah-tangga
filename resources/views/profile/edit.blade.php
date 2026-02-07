@@ -1,21 +1,18 @@
 <x-app.layout>
     <div class="space-y-6">
-        <div>
-            <h1 class="text-2xl font-semibold">Profil</h1>
-            <p class="text-sm text-slate-500">Kelola informasi akun dan keamanan.</p>
-        </div>
+        <x-app.section-header title="Profil" subtitle="Kelola informasi akun dan keamanan." />
 
         <div class="grid gap-6 lg:grid-cols-2">
-            <div class="rounded-2xl bg-white p-6 shadow-sm">
+            <x-app.card padding="p-6">
                 @include('profile.partials.update-profile-information-form')
-            </div>
-            <div class="rounded-2xl bg-white p-6 shadow-sm">
+            </x-app.card>
+            <x-app.card padding="p-6">
                 @include('profile.partials.update-password-form')
-            </div>
+            </x-app.card>
         </div>
 
-        <div class="rounded-2xl bg-white p-6 shadow-sm">
+        <x-app.card padding="p-6">
             @include('profile.partials.delete-user-form')
-        </div>
+        </x-app.card>
     </div>
 </x-app.layout>

@@ -1,8 +1,9 @@
 <x-app.layout>
-    <h1 class="text-2xl font-semibold">Edit Kategori</h1>
-    <form class="mt-4 max-w-xl space-y-4 rounded-xl border bg-white p-6" method="POST" action="{{ route('app.categories.update', $category) }}">
-        @csrf
-        @method('PUT')
+    <x-app.section-header title="Edit Kategori" />
+    <x-app.card class="mt-4" padding="p-6">
+        <form class="space-y-4" method="POST" action="{{ route('app.categories.update', $category) }}">
+            @csrf
+            @method('PUT')
         <div>
             <label class="text-sm">Nama</label>
             <input name="name" value="{{ $category->name }}" class="mt-1 w-full rounded-md border px-3 py-2" required>
@@ -22,6 +23,9 @@
             <label class="text-sm">Warna (HEX)</label>
             <input name="color" value="{{ $category->color }}" class="mt-1 w-full rounded-md border px-3 py-2">
         </div>
-        <button class="rounded-md bg-slate-900 px-4 py-2 text-white">Update</button>
-    </form>
+        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <x-app.button class="w-full sm:w-auto">Update</x-app.button>
+        </div>
+        </form>
+    </x-app.card>
 </x-app.layout>

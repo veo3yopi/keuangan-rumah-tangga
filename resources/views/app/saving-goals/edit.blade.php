@@ -1,11 +1,9 @@
 <x-app.layout>
-    <div>
-        <h1 class="text-2xl font-semibold">Edit Target Tabungan</h1>
-        <p class="text-sm text-slate-500">Perbarui target tabungan.</p>
-    </div>
-    <form class="mt-4 max-w-xl space-y-4 rounded-2xl bg-white p-6 shadow-sm" method="POST" action="{{ route('app.saving-goals.update', $savingGoal) }}">
-        @csrf
-        @method('PUT')
+    <x-app.section-header title="Edit Target Tabungan" subtitle="Perbarui target tabungan." />
+    <x-app.card class="mt-4" padding="p-6">
+        <form class="space-y-4" method="POST" action="{{ route('app.saving-goals.update', $savingGoal) }}">
+            @csrf
+            @method('PUT')
         <div>
             <label class="text-sm">Nama</label>
             <input name="name" value="{{ $savingGoal->name }}" class="mt-1 w-full rounded-xl border px-3 py-2" required>
@@ -22,6 +20,9 @@
             <label class="text-sm">Target Tanggal</label>
             <input name="target_date" type="date" value="{{ $savingGoal->target_date?->format('Y-m-d') }}" class="mt-1 w-full rounded-xl border px-3 py-2">
         </div>
-        <button class="rounded-xl bg-slate-900 px-4 py-2 text-white">Update</button>
-    </form>
+        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <x-app.button class="w-full sm:w-auto">Update</x-app.button>
+        </div>
+        </form>
+    </x-app.card>
 </x-app.layout>

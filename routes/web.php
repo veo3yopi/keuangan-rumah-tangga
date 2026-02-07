@@ -7,10 +7,13 @@ use App\Http\Controllers\App\CategoryController;
 use App\Http\Controllers\App\DashboardController;
 use App\Http\Controllers\App\SavingGoalController;
 use App\Http\Controllers\App\TransactionController;
+use App\Livewire\Transactions\Index as TransactionsIndex;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route('app.dashboard')
+        : redirect()->route('login');
 });
 
 Route::get('/dashboard', function () {
@@ -23,13 +26,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::middleware(['auth', 'ensure.household'])->prefix('app')->name('app.')->group(function () {
-    Route::get('/', fn () => redirect()->route('app.dashboard'));
+Route::middleware(['auth', 'ensure.household'])->name('app.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('accounts', AccountController::class)->except(['show']);
     Route::resource('categories', CategoryController::class)->except(['show']);
-    Route::resource('transactions', TransactionController::class)->except(['show']);
+    Route::get('transactions', TransactionsIndex::class)->name('transactions.index');
+    Route::resource('transactions', TransactionController::class)->except(['show', 'index']);
     Route::resource('budgets', BudgetController::class)->except(['show']);
     Route::resource('saving-goals', SavingGoalController::class)->except(['show']);
 });

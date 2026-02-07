@@ -1,10 +1,10 @@
 <x-app.layout>
-    <div class="flex items-center justify-between" x-data="{ open: false }">
-        <div>
-            <h1 class="text-2xl font-semibold">Dompet</h1>
-            <p class="text-sm text-slate-500">Kelola sumber uang keluarga.</p>
-        </div>
-        <button class="rounded-xl bg-slate-900 px-3 py-2 text-sm text-white" @click="open = true">Tambah Dompet</button>
+    <div x-data="{ open: false }">
+        <x-app.section-header title="Dompet" subtitle="Kelola sumber uang keluarga.">
+            <x-slot:actions>
+                <x-app.button class="w-full sm:w-auto" @click="open = true">Tambah Dompet</x-app.button>
+            </x-slot:actions>
+        </x-app.section-header>
 
         <div x-show="open" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" x-cloak>
             <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-lg">
@@ -31,16 +31,40 @@
                         <label class="text-sm">Saldo Awal</label>
                         <input name="current_balance" type="number" step="0.01" class="mt-1 w-full rounded-xl border px-3 py-2" required>
                     </div>
-                    <div class="flex justify-end gap-2">
-                        <button type="button" class="rounded-xl border px-4 py-2 text-sm" @click="open = false">Batal</button>
-                        <button class="rounded-xl bg-slate-900 px-4 py-2 text-sm text-white">Simpan</button>
+                    <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                        <x-app.button variant="secondary" class="w-full sm:w-auto" type="button" @click="open = false">Batal</x-app.button>
+                        <x-app.button class="w-full sm:w-auto">Simpan</x-app.button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
-    <div class="mt-6 rounded-2xl bg-white p-5 shadow-sm">
-        <div class="overflow-x-auto rounded-xl border">
+    <div class="mt-6 space-y-4">
+        <div class="space-y-3 md:hidden">
+            @forelse ($accounts as $account)
+                <x-app.card>
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <div class="text-sm font-semibold">{{ $account->name }}</div>
+                            <div class="mt-1 text-xs text-slate-400">{{ $account->type ?? 'lainnya' }}</div>
+                        </div>
+                        <div class="text-right text-sm font-semibold">Rp {{ number_format($account->current_balance, 0, ',', '.') }}</div>
+                    </div>
+                    <div class="mt-3 flex items-center justify-end gap-3 text-xs">
+                        <a class="text-slate-600" href="{{ route('app.accounts.edit', $account) }}">Edit</a>
+                        <form method="POST" action="{{ route('app.accounts.destroy', $account) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button class="text-rose-600" onclick="return confirm('Hapus dompet ini?')">Hapus</button>
+                        </form>
+                    </div>
+                </x-app.card>
+            @empty
+                <x-app.card class="text-center text-sm text-slate-500">Belum ada dompet.</x-app.card>
+            @endforelse
+        </div>
+        <x-app.card class="hidden md:block">
+            <div class="overflow-x-auto rounded-xl border">
             <table class="w-full text-sm">
                 <thead class="bg-slate-50 text-left text-slate-500">
                     <tr>
@@ -72,6 +96,7 @@
                     @endforelse
                 </tbody>
             </table>
-        </div>
+            </div>
+        </x-app.card>
     </div>
 </x-app.layout>

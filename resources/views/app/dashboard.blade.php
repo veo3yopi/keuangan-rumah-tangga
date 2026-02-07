@@ -1,38 +1,44 @@
 <x-app.layout>
-    <div class="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+    <div class="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <div class="space-y-6">
-            <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <x-app.card class="rounded-3xl">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <div class="text-sm text-slate-500">Saldo gabungan</div>
-                        <div class="mt-1 text-3xl font-semibold">Rp {{ number_format($totalBalance, 0, ',', '.') }}</div>
+                        <div class="text-xs font-semibold uppercase tracking-wide text-emerald-600">Saldo Gabungan</div>
+                        <div class="mt-2 text-3xl font-semibold">Rp {{ number_format($totalBalance, 0, ',', '.') }}</div>
+                        <div class="mt-1 text-xs text-slate-500">Ringkasan semua dompet keluarga.</div>
                     </div>
                     <div class="flex items-center gap-2 text-xs text-slate-500">
                         <span class="rounded-full bg-emerald-100 px-2 py-1 text-emerald-700">Pemasukan</span>
                         <span class="rounded-full bg-rose-100 px-2 py-1 text-rose-700">Pengeluaran</span>
                     </div>
                 </div>
-                <div class="mt-4">
-                    <canvas id="cashflow-chart" height="120"></canvas>
+                <div class="mt-4 rounded-2xl bg-slate-50 p-2">
+                    <div class="aspect-[16/9] w-full">
+                        <canvas id="cashflow-chart"></canvas>
+                    </div>
                 </div>
-            </div>
+            </x-app.card>
 
-            <div class="grid gap-4 md:grid-cols-3">
-                <div class="rounded-2xl bg-white p-4 shadow-sm">
+            <div class="flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
+                <x-app.card class="min-w-[220px] flex-1">
                     <div class="text-xs text-slate-400">Pengeluaran bulan ini</div>
-                    <div class="mt-1 text-xl font-semibold">Rp {{ number_format($totalExpense, 0, ',', '.') }}</div>
-                </div>
-                <div class="rounded-2xl bg-white p-4 shadow-sm">
+                    <div class="mt-2 text-xl font-semibold">Rp {{ number_format($totalExpense, 0, ',', '.') }}</div>
+                    <div class="mt-2 text-xs text-rose-600">Fokus pengeluaran prioritas.</div>
+                </x-app.card>
+                <x-app.card class="min-w-[220px] flex-1">
                     <div class="text-xs text-slate-400">Pemasukan bulan ini</div>
-                    <div class="mt-1 text-xl font-semibold">Rp {{ number_format($totalIncome, 0, ',', '.') }}</div>
-                </div>
-                <div class="rounded-2xl bg-white p-4 shadow-sm">
+                    <div class="mt-2 text-xl font-semibold">Rp {{ number_format($totalIncome, 0, ',', '.') }}</div>
+                    <div class="mt-2 text-xs text-emerald-600">Selalu catat semua pemasukan.</div>
+                </x-app.card>
+                <x-app.card class="min-w-[220px] flex-1">
                     <div class="text-xs text-slate-400">Sisa saldo</div>
-                    <div class="mt-1 text-xl font-semibold">Rp {{ number_format($totalBalance - $totalExpense, 0, ',', '.') }}</div>
-                </div>
+                    <div class="mt-2 text-xl font-semibold">Rp {{ number_format($totalBalance - $totalExpense, 0, ',', '.') }}</div>
+                    <div class="mt-2 text-xs text-slate-500">Periksa kecukupan kas.</div>
+                </x-app.card>
             </div>
 
-            <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <x-app.card class="rounded-3xl">
                 <div class="mb-4 flex items-center justify-between">
                     <div class="text-sm font-semibold">Anggaran bulan ini</div>
                     <a class="text-xs text-emerald-700" href="{{ route('app.budgets.index') }}">Kelola anggaran</a>
@@ -40,12 +46,7 @@
                 <div class="space-y-3">
                     @forelse ($budgets as $budget)
                         @php
-                            $spent = $budget->category
-                                ? \App\Models\Transaction::query()
-                                    ->where('category_id', $budget->category_id)
-                                    ->whereBetween('transaction_date', [$budget->month_year, $budget->month_year->copy()->endOfMonth()])
-                                    ->sum('amount')
-                                : 0;
+                            $spent = $budgetUsage[$budget->id] ?? 0;
                             $percent = $budget->amount_limit > 0 ? min(100, ($spent / $budget->amount_limit) * 100) : 0;
                         @endphp
                         <div>
@@ -61,11 +62,11 @@
                         <div class="text-sm text-slate-400">Belum ada anggaran.</div>
                     @endforelse
                 </div>
-            </div>
+            </x-app.card>
         </div>
 
         <div class="space-y-6">
-            <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <x-app.card class="rounded-3xl">
                 <div class="mb-4 flex items-center justify-between">
                     <div class="text-sm font-semibold">Saving Goals</div>
                     <a class="text-xs text-emerald-700" href="{{ route('app.saving-goals.index') }}">Kelola</a>
@@ -88,16 +89,16 @@
                         <div class="text-sm text-slate-400">Belum ada target tabungan.</div>
                     @endforelse
                 </div>
-            </div>
+            </x-app.card>
 
-            <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <x-app.card class="rounded-3xl">
                 <div class="mb-4 flex items-center justify-between">
                     <div class="text-sm font-semibold">Transaksi terbaru</div>
                     <a class="text-xs text-emerald-700" href="{{ route('app.transactions.index') }}">Lihat semua</a>
                 </div>
                 <div class="space-y-3">
                     @forelse ($recentTransactions as $trx)
-                        <div class="flex items-center justify-between rounded-xl border px-3 py-2">
+                        <div class="flex items-center justify-between rounded-2xl border bg-slate-50 px-3 py-2">
                             <div>
                                 <div class="text-sm font-semibold">{{ $trx->category?->name ?? 'Tanpa kategori' }}</div>
                                 <div class="text-xs text-slate-400">{{ $trx->transaction_date->format('d M Y') }}</div>
@@ -110,7 +111,7 @@
                         <div class="text-sm text-slate-400">Belum ada transaksi.</div>
                     @endforelse
                 </div>
-            </div>
+            </x-app.card>
         </div>
     </div>
 
@@ -142,6 +143,7 @@
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 plugins: {
                     legend: { position: 'bottom' },
                 },

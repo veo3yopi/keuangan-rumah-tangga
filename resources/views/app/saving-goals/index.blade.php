@@ -1,10 +1,10 @@
 <x-app.layout>
-    <div class="flex items-center justify-between" x-data="{ open: false }">
-        <div>
-            <h1 class="text-2xl font-semibold">Target Tabungan</h1>
-            <p class="text-sm text-slate-500">Pantau progres impian keluarga.</p>
-        </div>
-        <button class="rounded-xl bg-slate-900 px-3 py-2 text-sm text-white" @click="open = true">Tambah Target</button>
+    <div x-data="{ open: false }">
+        <x-app.section-header title="Target Tabungan" subtitle="Pantau progres impian keluarga.">
+            <x-slot:actions>
+                <x-app.button class="w-full sm:w-auto" @click="open = true">Tambah Target</x-app.button>
+            </x-slot:actions>
+        </x-app.section-header>
 
         <div x-show="open" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" x-cloak>
             <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-lg">
@@ -30,9 +30,9 @@
                         <label class="text-sm">Target Tanggal</label>
                         <input name="target_date" type="date" class="mt-1 w-full rounded-xl border px-3 py-2">
                     </div>
-                    <div class="flex justify-end gap-2">
-                        <button type="button" class="rounded-xl border px-4 py-2 text-sm" @click="open = false">Batal</button>
-                        <button class="rounded-xl bg-slate-900 px-4 py-2 text-sm text-white">Simpan</button>
+                    <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                        <x-app.button variant="secondary" class="w-full sm:w-auto" type="button" @click="open = false">Batal</x-app.button>
+                        <x-app.button class="w-full sm:w-auto">Simpan</x-app.button>
                     </div>
                 </form>
             </div>
@@ -43,7 +43,7 @@
             @php
                 $percent = $goal->target_amount > 0 ? min(100, ($goal->current_amount / $goal->target_amount) * 100) : 0;
             @endphp
-            <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <x-app.card>
                 <div class="flex items-center justify-between">
                     <div>
                         <div class="text-sm font-semibold">{{ $goal->name }}</div>
@@ -66,9 +66,9 @@
                         <button class="text-rose-600" onclick="return confirm('Hapus target ini?')">Hapus</button>
                     </form>
                 </div>
-            </div>
+            </x-app.card>
         @empty
-            <div class="rounded-2xl bg-white p-6 text-sm text-slate-500 shadow-sm">Belum ada target tabungan.</div>
+            <x-app.card class="text-sm text-slate-500">Belum ada target tabungan.</x-app.card>
         @endforelse
     </div>
 </x-app.layout>

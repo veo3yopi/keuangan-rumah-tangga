@@ -30,6 +30,12 @@
                 <div class="text-sm font-medium text-slate-700">Foto Profil</div>
                 <input type="file" name="avatar" accept="image/*" class="mt-2 block text-xs text-slate-600">
                 <x-input-error class="mt-2" :messages="$errors->get('avatar')" />
+                @if ($avatarUrl)
+                    <label class="mt-2 flex items-center gap-2 text-xs text-slate-500">
+                        <input type="checkbox" name="remove_avatar" class="rounded border-slate-300">
+                        Hapus foto profil
+                    </label>
+                @endif
             </div>
         </div>
 

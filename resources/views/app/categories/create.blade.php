@@ -1,7 +1,8 @@
 <x-app.layout>
-    <h1 class="text-2xl font-semibold">Tambah Kategori</h1>
-    <form class="mt-4 max-w-xl space-y-4 rounded-xl border bg-white p-6" method="POST" action="{{ route('app.categories.store') }}">
-        @csrf
+    <x-app.section-header title="Tambah Kategori" />
+    <x-app.card class="mt-4" padding="p-6">
+        <form class="space-y-4" method="POST" action="{{ route('app.categories.store') }}">
+            @csrf
         <div>
             <label class="text-sm">Nama</label>
             <input name="name" class="mt-1 w-full rounded-md border px-3 py-2" required>
@@ -21,6 +22,9 @@
             <label class="text-sm">Warna (HEX)</label>
             <input name="color" class="mt-1 w-full rounded-md border px-3 py-2" placeholder="#10B981">
         </div>
-        <button class="rounded-md bg-slate-900 px-4 py-2 text-white">Simpan</button>
-    </form>
+        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <x-app.button class="w-full sm:w-auto">Simpan</x-app.button>
+        </div>
+        </form>
+    </x-app.card>
 </x-app.layout>

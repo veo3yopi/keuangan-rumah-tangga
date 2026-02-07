@@ -1,10 +1,10 @@
 <x-app.layout>
-    <div class="flex items-center justify-between" x-data="{ open: false }">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" x-data="{ open: false }">
         <div>
             <h1 class="text-2xl font-semibold">Transaksi</h1>
             <p class="text-sm text-slate-500">Pantau pemasukan, pengeluaran, dan transfer.</p>
         </div>
-        <button class="rounded-xl bg-slate-900 px-3 py-2 text-sm text-white" @click="open = true">Tambah Transaksi</button>
+        <button class="w-full rounded-xl bg-slate-900 px-3 py-2 text-sm text-white sm:w-auto" @click="open = true">Tambah Transaksi</button>
 
         <div x-show="open" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" x-cloak>
             <div class="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-lg">
@@ -63,8 +63,41 @@
             </div>
         </div>
     </div>
-    <div class="mt-6 rounded-2xl bg-white p-5 shadow-sm">
-        <div class="overflow-x-auto rounded-xl border">
+    <div class="mt-6 space-y-4">
+        <div class="space-y-3 md:hidden">
+            @forelse ($transactions as $transaction)
+                <div class="rounded-2xl bg-white p-4 shadow-sm">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <div class="text-sm font-semibold">{{ $transaction->category?->name ?? 'Tanpa kategori' }}</div>
+                            <div class="mt-1 text-xs text-slate-400">{{ $transaction->transaction_date->format('d M Y') }} · {{ $transaction->account?->name }}</div>
+                            <div class="mt-1 text-xs text-slate-500">{{ $transaction->type }}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-semibold {{ $transaction->type === 'expense' ? 'text-rose-600' : 'text-emerald-600' }}">
+                                {{ $transaction->type === 'expense' ? '-' : '+' }} Rp {{ number_format($transaction->amount, 0, ',', '.') }}
+                            </div>
+                            @php $receiptUrl = $transaction->getFirstMediaUrl('receipt'); @endphp
+                            @if ($receiptUrl)
+                                <a class="mt-2 inline-block text-xs text-emerald-700" href="{{ $receiptUrl }}" target="_blank">Lihat struk</a>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-center justify-end gap-3 text-xs">
+                        <a class="text-slate-600" href="{{ route('app.transactions.edit', $transaction) }}">Edit</a>
+                        <form method="POST" action="{{ route('app.transactions.destroy', $transaction) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button class="text-rose-600" onclick="return confirm('Hapus transaksi ini?')">Hapus</button>
+                        </form>
+                    </div>
+                </div>
+            @empty
+                <div class="rounded-2xl bg-white p-6 text-center text-sm text-slate-500 shadow-sm">Belum ada transaksi.</div>
+            @endforelse
+        </div>
+        <div class="hidden rounded-2xl bg-white p-5 shadow-sm md:block">
+            <div class="overflow-x-auto rounded-xl border">
             <table class="w-full text-sm">
                 <thead class="bg-slate-50 text-left text-slate-500">
                     <tr>
@@ -112,6 +145,7 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 </x-app.layout>
